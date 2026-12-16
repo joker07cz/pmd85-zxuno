@@ -1,0 +1,3 @@
+# Soubory se ukladaji bajt po bajtu: zadne prevody koncu radku
+# (build.sh musi zustat s LF, ukoly.txt je CP1250 s CRLF).
+* -text

@@ -1,0 +1,44 @@
+# Povoleny seznam: ignoruje se vse, co neni nize vyjmenovane jako zdroj.
+# Mezivysledky ISE tak do repozitare nikdy neproniknou.
+*
+!*/
+
+!.gitignore
+!.gitattributes
+
+# projekt a zdrojaky v koreni
+!/*.v
+!/*.ucf
+!/*.xise
+!/*.tcl
+!/*.sh
+!/*.md
+!/bit2bin
+!/Bit2Bin.exe
+
+!/rtl/**
+!/rom/**
+
+# firmware ZPU: zdroje; zpu-fw/obj vyrobi zpu-fw/build_fw.py
+!/zpu-fw/*.c
+!/zpu-fw/*.h
+!/zpu-fw/*.s
+!/zpu-fw/*.ld
+!/zpu-fw/*.py
+!/zpu-fw/*.vhd
+!/bit2bin.src/**
+
+# sablony nastaveni na SD kartu
+!/sd_karta/*/*.INI
+
+# ROM pro SD kartu: cizi soubory, NEJSOU pod GPL (viz sd_karta/ROM.md); do bitstreamu nepatri
+!/sd_karta/ROM.md
+!/sd_karta/PMD85/monit2A.rom
+!/sd_karta/PMD85/monit3.rom
+!/sd_karta/MATO/mato-mb.rom
+
+# hotove bitstreamy
+!/release/*.ZX1
+
+# licence
+!/LICENSE

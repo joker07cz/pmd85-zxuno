@@ -1,0 +1,150 @@
+# UCF for ZX-Uno  -  PMD85 core port
+# Target: Xilinx Spartan-6 XC6SLX16-2-FTG256 (or XC6SLX9-2-FTG256)
+
+#------------------------------------------------------------------------------
+# Clock
+#------------------------------------------------------------------------------
+NET CLK_IN          LOC="P55"  | IOSTANDARD=LVCMOS33 | PERIOD=20.0ns;    # 50 MHz
+
+# Internal clock periods derived automatically by ISE from PLL CLKIN_PERIOD=20ns.
+# No manual NET period constraints needed for PLL outputs or toggle-derived clocks.
+
+#------------------------------------------------------------------------------
+# SD card (SPI)
+#------------------------------------------------------------------------------
+NET SD_MISO         LOC="P78"  | IOSTANDARD=LVCMOS33 | PULLUP;
+NET SD_MOSI         LOC="P74"  | IOSTANDARD=LVCMOS33 | DRIVE=8 | SLEW=FAST;
+NET SD_SCK          LOC="P75"  | IOSTANDARD=LVCMOS33 | DRIVE=8 | SLEW=FAST;
+NET SD_nCS          LOC="P59"  | IOSTANDARD=LVCMOS33 | DRIVE=8 | SLEW=FAST;
+
+#------------------------------------------------------------------------------
+# PS/2 keyboard
+#------------------------------------------------------------------------------
+NET PS2_DAT1        LOC="P98"  | IOSTANDARD=LVCMOS33 | PULLUP;
+NET PS2_CLK1        LOC="P99"  | IOSTANDARD=LVCMOS33 | PULLUP;
+
+#------------------------------------------------------------------------------
+# Joystick port (DB9): pro PMD 85 K3/K4 (i8255), aktivni v 0, v klidu PULLUP.
+#------------------------------------------------------------------------------
+NET JOY1_UP         LOC="P1"   | IOSTANDARD=LVCMOS33 | PULLUP;
+NET JOY1_DOWN       LOC="P5"   | IOSTANDARD=LVCMOS33 | PULLUP;
+NET JOY1_LEFT       LOC="P6"   | IOSTANDARD=LVCMOS33 | PULLUP;
+NET JOY1_RIGHT      LOC="P7"   | IOSTANDARD=LVCMOS33 | PULLUP;
+NET JOY1_FIRE       LOC="P2"   | IOSTANDARD=LVCMOS33 | PULLUP;
+
+#------------------------------------------------------------------------------
+# Audio (single-bit, RC-filtered on board)
+#------------------------------------------------------------------------------
+NET AUDIO_LEFT      LOC="P10"  | IOSTANDARD=LVCMOS33 | DRIVE=8 | SLEW=FAST;
+NET AUDIO_RIGHT     LOC="P9"   | IOSTANDARD=LVCMOS33 | DRIVE=8 | SLEW=FAST;
+
+#------------------------------------------------------------------------------
+# VGA
+#------------------------------------------------------------------------------
+NET VGA_HSYNC       LOC="P87"  | IOSTANDARD=LVCMOS33 | DRIVE=8 | SLEW=FAST;
+NET VGA_VSYNC       LOC="P85"  | IOSTANDARD=LVCMOS33 | DRIVE=8 | SLEW=FAST;
+
+NET "VGA_RED<0>"    LOC="P79"  | IOSTANDARD=LVCMOS33 | DRIVE=8 | SLEW=FAST;
+NET "VGA_RED<1>"    LOC="P80"  | IOSTANDARD=LVCMOS33 | DRIVE=8 | SLEW=FAST;
+NET "VGA_RED<2>"    LOC="P81"  | IOSTANDARD=LVCMOS33 | DRIVE=8 | SLEW=FAST;
+NET "VGA_GREEN<0>"  LOC="P82"  | IOSTANDARD=LVCMOS33 | DRIVE=8 | SLEW=FAST;
+NET "VGA_GREEN<1>"  LOC="P83"  | IOSTANDARD=LVCMOS33 | DRIVE=8 | SLEW=FAST;
+NET "VGA_GREEN<2>"  LOC="P84"  | IOSTANDARD=LVCMOS33 | DRIVE=8 | SLEW=FAST;
+NET "VGA_BLUE<0>"   LOC="P88"  | IOSTANDARD=LVCMOS33 | DRIVE=8 | SLEW=FAST;
+NET "VGA_BLUE<1>"   LOC="P92"  | IOSTANDARD=LVCMOS33 | DRIVE=8 | SLEW=FAST;
+NET "VGA_BLUE<2>"   LOC="P93"  | IOSTANDARD=LVCMOS33 | DRIVE=8 | SLEW=FAST;
+
+#------------------------------------------------------------------------------
+# Status LED
+#------------------------------------------------------------------------------
+NET LED             LOC="P11"  | IOSTANDARD=LVCMOS33 | DRIVE=8 | SLEW=FAST;
+
+#------------------------------------------------------------------------------
+# Buttons
+#   SERVICE (P56) = reset  (active low, board has pullup)
+#   NMI     (P15) = reset  (active low, board has pullup)
+#------------------------------------------------------------------------------
+NET NMI             LOC="P15"  | IOSTANDARD=LVCMOS33 | PULLUP;
+NET SERVICE         LOC="P56"  | IOSTANDARD=LVCMOS33 | PULLUP;
+
+#------------------------------------------------------------------------------
+# EAR  -  cassette input (P94, LVCMOS33, conditioned on board)
+#------------------------------------------------------------------------------
+NET EAR             LOC="P94"  | IOSTANDARD=LVCMOS33;  # EAR = cassette line in
+
+#------------------------------------------------------------------------------
+# External SRAM - AS7C34096A 512KB async SRAM
+# OE and CE tied low on board. Only WE driven by FPGA.
+#------------------------------------------------------------------------------
+NET "SRAM_ADDR<0>"  LOC="P141" | IOSTANDARD=LVCMOS33 | DRIVE=8 | SLEW=FAST;
+NET "SRAM_ADDR<1>"  LOC="P139" | IOSTANDARD=LVCMOS33 | DRIVE=8 | SLEW=FAST;
+NET "SRAM_ADDR<2>"  LOC="P137" | IOSTANDARD=LVCMOS33 | DRIVE=8 | SLEW=FAST;
+NET "SRAM_ADDR<3>"  LOC="P134" | IOSTANDARD=LVCMOS33 | DRIVE=8 | SLEW=FAST;
+NET "SRAM_ADDR<4>"  LOC="P133" | IOSTANDARD=LVCMOS33 | DRIVE=8 | SLEW=FAST;
+NET "SRAM_ADDR<5>"  LOC="P120" | IOSTANDARD=LVCMOS33 | DRIVE=8 | SLEW=FAST;
+NET "SRAM_ADDR<6>"  LOC="P118" | IOSTANDARD=LVCMOS33 | DRIVE=8 | SLEW=FAST;
+NET "SRAM_ADDR<7>"  LOC="P116" | IOSTANDARD=LVCMOS33 | DRIVE=8 | SLEW=FAST;
+NET "SRAM_ADDR<8>"  LOC="P114" | IOSTANDARD=LVCMOS33 | DRIVE=8 | SLEW=FAST;
+NET "SRAM_ADDR<9>"  LOC="P112" | IOSTANDARD=LVCMOS33 | DRIVE=8 | SLEW=FAST;
+NET "SRAM_ADDR<10>" LOC="P104" | IOSTANDARD=LVCMOS33 | DRIVE=8 | SLEW=FAST;
+NET "SRAM_ADDR<11>" LOC="P102" | IOSTANDARD=LVCMOS33 | DRIVE=8 | SLEW=FAST;
+NET "SRAM_ADDR<12>" LOC="P101" | IOSTANDARD=LVCMOS33 | DRIVE=8 | SLEW=FAST;
+NET "SRAM_ADDR<13>" LOC="P100" | IOSTANDARD=LVCMOS33 | DRIVE=8 | SLEW=FAST;
+NET "SRAM_ADDR<14>" LOC="P111" | IOSTANDARD=LVCMOS33 | DRIVE=8 | SLEW=FAST;
+NET "SRAM_ADDR<15>" LOC="P131" | IOSTANDARD=LVCMOS33 | DRIVE=8 | SLEW=FAST;
+NET "SRAM_ADDR<16>" LOC="P138" | IOSTANDARD=LVCMOS33 | DRIVE=8 | SLEW=FAST;
+NET "SRAM_ADDR<17>" LOC="P140" | IOSTANDARD=LVCMOS33 | DRIVE=8 | SLEW=FAST;
+NET "SRAM_ADDR<18>" LOC="P142" | IOSTANDARD=LVCMOS33 | DRIVE=8 | SLEW=FAST;
+NET "SRAM_ADDR<19>" LOC="P105" | IOSTANDARD=LVCMOS33 | DRIVE=8 | SLEW=FAST;
+NET "SRAM_ADDR<20>" LOC="P143" | IOSTANDARD=LVCMOS33 | DRIVE=8 | SLEW=FAST;
+NET "SRAM_DATA<0>"  LOC="P132" | IOSTANDARD=LVCMOS33;
+NET "SRAM_DATA<1>"  LOC="P127" | IOSTANDARD=LVCMOS33;
+NET "SRAM_DATA<2>"  LOC="P124" | IOSTANDARD=LVCMOS33;
+NET "SRAM_DATA<3>"  LOC="P123" | IOSTANDARD=LVCMOS33;
+NET "SRAM_DATA<4>"  LOC="P115" | IOSTANDARD=LVCMOS33;
+NET "SRAM_DATA<5>"  LOC="P117" | IOSTANDARD=LVCMOS33;
+NET "SRAM_DATA<6>"  LOC="P119" | IOSTANDARD=LVCMOS33;
+NET "SRAM_DATA<7>"  LOC="P126" | IOSTANDARD=LVCMOS33;
+NET SRAM_WE_n       LOC="P121" | IOSTANDARD=LVCMOS33 | DRIVE=8 | SLEW=FAST;
+
+#------------------------------------------------------------------------------
+# Timing constraints
+#
+# clk_sys  = 18.421 MHz (clk_sysDouble/2 pres delic toggle, perioda ~54 ns); osc je tatez sit
+# clk_sysDouble = 36.842 MHz z PLL (perioda ~27 ns) - omezeni z PLL
+#------------------------------------------------------------------------------
+NET "clk_sys"       TNM_NET = "clk_sys";
+TIMESPEC "TS_clk_sys" = PERIOD "clk_sys" 54.3 ns HIGH 50%;
+
+NET "clk_scand"     TNM_NET = "clk_scand";
+TIMESPEC "TS_clk_scand" = PERIOD "clk_scand" 20.0 ns HIGH 50%;    # 50 MHz = VCO/14
+
+# Vystupni hodiny (BUFGMUX): 100 MHz v bypassu, 73.684 MHz ve scandobleru; omezeno pro rychlejsi.
+NET "clk_out"       TNM_NET = "clk_out";
+TIMESPEC "TS_clk_out" = PERIOD "clk_out" 10.0 ns HIGH 50%;
+
+# ISE analyzuje cesty na clk_out jen pro periodu 73.684 MHz z DCM, takze vystupni stupen pri 100 MHz by zustal
+# nezkontrolovany. FROM-TO to prebije. Pod PERIOD zustane cteni radkoveho bufferu (BRAM Mram_sd_buffer vcetne vystupniho registru pixel_out, jen 73.684 MHz)
+# a cesta pul periody z bank_n.
+NET "clk_out"       TNM_NET = FFS  "out_ffs";
+NET "clk_out"       TNM_NET = RAMS "out_rams";
+INST "scandoubler/Mram_sd_buffer*" TNM = "sd_period";
+INST "scandoubler/bank_n"     TNM = "sd_period";
+TIMEGRP "out_100" = "out_ffs" "out_rams" EXCEPT "sd_period";
+TIMESPEC "TS_out_100" = FROM "out_100" TO "out_100" 10.0 ns;
+
+# Scandobler: zapis na clk_sysDouble, cteni na clk_out (2x, ve fazi). ISE by tyto cesty kontroloval i proti vstupu
+# 100 MHz BUFGMUX (1.4 ns), proto:
+#   radkovy buffer (LUT RAM): cte se polovina zapsana o radek drive -> TIG
+#   klopne obvody: prepnuti banky se bere o pul periody 73.684 MHz (6.8 ns) pozdeji
+NET "clk_sysDouble" TNM_NET = RAMS "sysd_rams";
+NET "clk_sysDouble" TNM_NET = FFS "sysd_ffs";
+TIMESPEC "TS_sysd_ram_to_out" = FROM "sysd_rams" TO "clk_out" TIG;
+TIMESPEC "TS_sysd_ff_to_out" = FROM "sysd_ffs" TO "clk_out" 5.0 ns DATAPATHONLY;
+
+# Vystup 800x600. Vsechny prechody z a do clk_sys jsou osetrene v fb_vga800.v a osd.v
+# (synchronizovany priznak zadosti, dvojity radkovy buffer, skoro stale nastaveni).
+NET "clk_40"        TNM_NET = "clk_40";
+TIMESPEC "TS_clk_40" = PERIOD "clk_40" 25.0 ns HIGH 50%;          # 40 MHz z druhe PLL
+TIMESPEC "TS_cdc_sys_to_40" = FROM "clk_sys" TO "clk_40" TIG;
+TIMESPEC "TS_cdc_40_to_sys" = FROM "clk_40" TO "clk_sys" TIG;
