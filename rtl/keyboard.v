@@ -30,7 +30,7 @@ reg        stop       = 1'b1; // STOP = jen Esc (v originale i oba Ctrl; ty ted 
 
 wire       shift       = shiftExtra & ((shiftL & shiftR) ^ capsLock);
 
-// power-up: nic neni stisknuto (jinak by STOP+SHIFT=0 hned po zapnuti vyvolal 500 ms reset)
+// power-up: nic neni stisknuto
 integer ki;
 initial for (ki = 0; ki < 15; ki = ki + 1) keys[ki] = 5'b11111;
 

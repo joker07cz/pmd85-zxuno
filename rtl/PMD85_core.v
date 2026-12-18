@@ -398,16 +398,9 @@ assign beeper = (MATO ? PC[1] : (PC[0] & r[9] | PC[1] & r[7] | PC[2])) & ~cpu_ho
 wire allRam_n   = PCHisInput ? 1'b1 : PC[4];   // PMD85 v2+3 ... 1 .. ROM, 0 .. RAM only (ALL RAM)
 wire ROM_Mirror = PCHisInput ? 1'b1 : PC[5];   // PMD85 v3 only ... 1 .. ROM is mirrored over all data RAM space
 
-// reset ze STOP+SHIFT (PB[6] = STOP, PB[5] = SHIFT), 500 ms. Jen PMD: u Mata jsou PB5, PB6 radky matice.
-reg [28:0] resetFromKBD_cnt = 29'd0;
-assign     reset_from_keyboard = (resetFromKBD_cnt != 29'd0);
-
-always @(posedge clk_sys) begin
-   if (!MATO && ~(PB[6] | PB[5]))
-      resetFromKBD_cnt <= 29'd18_432_000 / 29'd2;
-   else if (resetFromKBD_cnt != 29'd0)
-      resetFromKBD_cnt <= resetFromKBD_cnt - 29'd1;
-end
+// Reset z klavesnice jadro nema: STOP+SHIFT je jen cteni PB6 a PB5 (hry ho pouzivaji, napr. navrat do menu).
+// Puvodni PMD resetuje klavesa RST se SHIFT, ta v PC klavesnici nema obdobu. Reset je Ctrl+Alt+Del.
+assign     reset_from_keyboard = 1'b0;
 
 reg  postReset = 1'b1;
 always @(posedge clk_sys) begin
