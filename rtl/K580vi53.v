@@ -198,6 +198,8 @@ reg  stop2 = 1'b1;
 wire stop = stop1 | stop2;
 
 //
+// Uprava: pocatecni hodnota 0 znamena 65536 i v modech 2 a 3 (citac se po nacteni 0 uz neznovunacita)
+//
 // With bugs implemented:
 //
 // M0,M1,M4,M5 - counter doesn't stop at the end but wrap around instead.
@@ -259,7 +261,7 @@ always @(posedge clk_sys) begin
 
 			3'bX10: 	if(stop || !gate) out <=1;
 						else begin
-							if(start || (!old_gate & gate) || (counter <= 1)) begin
+							if(start || (!old_gate & gate) || (counter <= 1 && !(counter == 0 && ld_count == 0))) begin
 								counter <=ld_count;
 								out <=1;
 							end else begin
@@ -270,7 +272,7 @@ always @(posedge clk_sys) begin
 
 			3'bX11: 	if(stop || !gate) begin out <=1; m3state <=1; end
 						else begin
-							if(start || (!old_gate & gate) || (counter <= 2)) begin
+							if(start || (!old_gate & gate) || (counter <= 2 && !(counter == 0 && ld_count == 0))) begin
 								counter <=ld_count;
 								out <= m3state;
 								m3state <= ~m3state;
